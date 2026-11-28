@@ -1,0 +1,74 @@
+{
+  "type": "webhook",
+  "name": "place_order",
+  "description": "Save a confirmed room-service order and its items to the kitchen. Call only after calculate_order succeeds, the guest hears the complete order and total, and the guest explicitly confirms. Wait for the response. Announce a successful submission only when success is true and order_id is present. If the tool fails, explain that the order is not confirmed and offer to retry using the same idempotency_key.",
+  "execution_mode": "immediate",
+  "response_timeout_secs": 20,
+  "tool_error_handling_mode": "passthrough",
+  "api_schema": {
+    "url": "https://hotel-voice-ai-gold.vercel.app/api/orders",
+    "method": "POST",
+    "content_type": "application/json",
+    "request_headers": {
+      "x-elevenlabs-secret": {
+        "secret_id": "REPLACE_WITH_ELEVENLABS_WORKSPACE_SECRET_ID"
+      }
+    },
+    "request_body_schema": {
+      "type": "object",
+      "required": [
+        "room_number",
+        "items",
+        "special_instructions",
+        "confirmed",
+        "idempotency_key"
+      ],
+      "properties": {
+        "room_number": {
+          "type": "string",
+          "description": "The room number explicitly supplied by this guest, from 1 to 16 characters. Never invent a room number."
+        },
+        "items": {
+          "type": "array",
+          "description": "The full list of items and quantities that were priced by calculate_order and explicitly confirmed by the guest.",
+          "items": {
+            "type": "object",
+            "required": ["menu_item_id", "quantity"],
+            "properties": {
+              "menu_item_id": {
+                "type": "string",
+                "description": "The exact menu item ID for the confirmed dish.",
+                "enum": [
+                  "chicken_burger",
+                  "beef_burger",
+                  "club_sandwich",
+                  "french_fries",
+                  "caesar_salad",
+                  "coke",
+                  "orange_juice",
+                  "water"
+                ]
+              },
+              "quantity": {
+                "type": "integer",
+                "description": "The confirmed whole-number quantity, from 1 to 50."
+              }
+            }
+          }
+        },
+        "special_instructions": {
+          "type": "string",
+          "description": "The guest's preparation and dietary notes, at most 500 characters. Use an empty string when there are none."
+        },
+        "confirmed": {
+          "type": "boolean",
+          "description": "Set to true only after this guest explicitly agrees to submit the complete order at the quoted total. Never infer confirmation."
+        },
+        "idempotency_key": {
+          "type": "string",
+          "description": "Use the current conversation ID from the system prompt followed by -order-1 for the first order, -order-2 for the next, and so on. Keep this exact key for retries of the same confirmed order. Never use a room number alone, a literal placeholder, or a key from another conversation. Must be 3 to 128 characters."
+        }
+      }
+    }
+  }
+}

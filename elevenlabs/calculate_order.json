@@ -1,0 +1,52 @@
+{
+  "type": "webhook",
+  "name": "calculate_order",
+  "description": "Validate the guest's requested menu items and quantities and return the database-calculated total in SGD before asking for confirmation. This tool only calculates a quote and never places an order. After explicit guest confirmation, use place_order.",
+  "execution_mode": "immediate",
+  "response_timeout_secs": 20,
+  "tool_error_handling_mode": "passthrough",
+  "api_schema": {
+    "url": "https://hotel-voice-ai-gold.vercel.app/api/orders/calculate",
+    "method": "POST",
+    "content_type": "application/json",
+    "request_headers": {
+      "x-elevenlabs-secret": {
+        "secret_id": "REPLACE_WITH_ELEVENLABS_WORKSPACE_SECRET_ID"
+      }
+    },
+    "request_body_schema": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "description": "Every requested menu item and its quantity. Include at least one item.",
+          "items": {
+            "type": "object",
+            "required": ["menu_item_id", "quantity"],
+            "properties": {
+              "menu_item_id": {
+                "type": "string",
+                "description": "The exact menu item ID for the dish the guest requested.",
+                "enum": [
+                  "chicken_burger",
+                  "beef_burger",
+                  "club_sandwich",
+                  "french_fries",
+                  "caesar_salad",
+                  "coke",
+                  "orange_juice",
+                  "water"
+                ]
+              },
+              "quantity": {
+                "type": "integer",
+                "description": "The requested whole-number quantity, from 1 to 50."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
