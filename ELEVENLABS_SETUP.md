@@ -321,6 +321,7 @@ Open the affected conversation in ElevenLabs and inspect its tool calls. A spoke
 | HTTP 401 | Set the tool's `x-elevenlabs-secret` header to the deployed `ELEVENLABS_WEBHOOK_SECRET`. |
 | HTTP 400 | Check the returned error and send all required JSON body fields, including boolean `confirmed: true`. |
 | `idempotent_replay: true` with an old order ID | Use a conversation-specific key for each new order. Reuse the previous key only for retries of that same order. |
-| HTTP 503 | Check the deployed database environment and apply the upgrade migration if the order function is missing. |
+| HTTP 503 with `fetch failed` or `ENOTFOUND` | Check that the Supabase project is active and its URL resolves. Resume a paused project in the Supabase dashboard. Verify the deployed `NEXT_PUBLIC_SUPABASE_URL`; rerunning SQL cannot repair an unreachable database. |
+| HTTP 503 saying the atomic order function is missing | Apply `supabase/migrations/20261111_harden_order_rpc.sql` to the existing database. |
 
 Use the same deployed app's domain for both tools and the kitchen dashboard. Local source changes do not update ElevenLabs tool settings or the Vercel deployment automatically.

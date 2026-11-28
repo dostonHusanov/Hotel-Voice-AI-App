@@ -1,4 +1,19 @@
-# Order-tool repair — 11 November 2026
+# Ordering recovery — 28 November 2026
+
+The live agent's recent `calculate_order` and `place_order` calls returned HTTP 503 because the application could not reach Supabase. The configured database hostname did not resolve, and both the old and new websites' menu and calculation endpoints failed. The user resumed the Supabase project; the APIs recovered after restoration finished.
+
+Both existing ElevenLabs webhook tools now use `https://hotel-voice-ai-app.vercel.app`: `calculate_order` calls `/api/orders/calculate`, and `place_order` calls `/api/orders`. Read-back checks confirmed that only the URLs changed and that the active agent resolves both updated tool definitions. The templates in this directory match the live URLs.
+
+Verified against the new production website after recovery:
+
+- Menu: HTTP 200 with all eight available items.
+- Price calculation: HTTP 200, one Coke quoted at S$5, with `order_placed: false`.
+- Authenticated kitchen feed: HTTP 200 with readable orders.
+- Local backend suite: all 18 tests passed.
+
+No live order was submitted during these checks. Refresh the guest page and begin a new conversation after recovery. A database connection failure requires checking Supabase's project status and URL before considering schema changes.
+
+## Order-tool repair — 11 November 2026
 
 The HotelVoice AI agent mentioned order tools in its prompt but had neither attached. Only `end_call` and `language_detection` were available, so a spoken confirmation did not create a kitchen order.
 

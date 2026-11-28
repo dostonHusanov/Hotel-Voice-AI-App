@@ -7,7 +7,7 @@ The supplied export for `agent_4201m72fw7mnffy94b2vpxyt8htn` has an empty `conve
 ## Configure in ElevenLabs
 
 1. Open the **HotelVoice AI** agent and its **Tools** settings.
-2. Add the two webhook tools using the definitions in [calculate_order.json](./calculate_order.json) and [place_order.json](./place_order.json). Use each file as the tool configuration, or copy its fields into the webhook form. The URLs already point to `https://hotel-voice-ai-gold.vercel.app`.
+2. Add the two webhook tools using the definitions in [calculate_order.json](./calculate_order.json) and [place_order.json](./place_order.json). Use each file as the tool configuration, or copy its fields into the webhook form. The URLs point to `https://hotel-voice-ai-app.vercel.app`. If the app's domain changes, update both live tools as well as these templates; deploying a new website does not change the agent's webhook URLs.
 3. For each tool, set the `x-elevenlabs-secret` request header to a workspace secret whose value matches the deployed `ELEVENLABS_WEBHOOK_SECRET`. The JSON uses a `secret_id` placeholder: replace it with the actual ElevenLabs workspace secret ID, **not the secret value**. Keep the real value out of these repository files.
 4. Ensure both tools are attached to this agent, not merely saved in the workspace tool library. Retain the existing built-in tools.
 5. Append [order-protocol.txt](./order-protocol.txt) to the agent's existing system prompt. It supplies the current conversation ID for unique retry keys and requires a saved order ID before announcing success.

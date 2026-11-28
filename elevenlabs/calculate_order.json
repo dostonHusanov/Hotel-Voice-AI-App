@@ -6,7 +6,7 @@
   "response_timeout_secs": 20,
   "tool_error_handling_mode": "passthrough",
   "api_schema": {
-    "url": "https://hotel-voice-ai-gold.vercel.app/api/orders/calculate",
+    "url": "https://hotel-voice-ai-app.vercel.app/api/orders/calculate",
     "method": "POST",
     "content_type": "application/json",
     "request_headers": {
